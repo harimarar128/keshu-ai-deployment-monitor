@@ -82,17 +82,6 @@ jobs:
               throw new Error('Cloudflare Pages API request failed: ' + response.status + ' ' + messages);
             }
             const deployments = body.result || [];
-            console.log('Cloudflare deployment inspection:');
-            for (const d of deployments) {
-              const hash = d.deployment_trigger?.metadata?.commit_hash || d.source?.config?.commit_hash || d.commit_hash || null;
-              console.log(JSON.stringify({
-                id: d.id || null,
-                environment: d.environment || null,
-                status: d.latest_stage?.status || d.status || null,
-                url: d.url || null,
-                commit_hash: hash
-              }));
-            }
             const file = JSON.parse(fs.readFileSync('data/deployments.json', 'utf8'));
             const byCommit = new Map();
             for (const d of deployments) {
@@ -103,20 +92,21 @@ jobs:
               byCommit.get(key).push(d);
             }
             for (const row of file.commits) {
-              const matches = byCommit.get(String(row.sha).toLowerCase()) || [];
-              const ready = matches.filter(d => String(d.latest_stage?.status || d.status || '').toLowerCase() === 'success');
-              const production = ready.find(d => d.environment === 'production');
-              const preview = ready.find(d => d.environment === 'preview');
+              const matches = (byCommit.get(String(row.sha).toLowerCase()) || [])
+                .slice().sort((a, b) => new Date(b.created_on || 0) - new Date(a.created_on || 0));
+              const production = matches.find(d => d.environment === 'production');
+              const preview = matches.find(d => d.environment === 'preview');
               const map = d => ({
                 url: d.url ? (String(d.url).startsWith('http') ? d.url : 'https://' + d.url) : null,
                 environment: d.environment || null,
-                status: d.latest_stage?.status || d.status || null,
+                status: d.latest_stage?.status || d.status || 'unknown',
                 id: d.id || null,
                 created_on: d.created_on || null
               });
               row.production = production ? map(production) : null;
               row.preview = preview ? map(preview) : null;
               if (production || preview) row.verification = 'cloudflare-api';
+              row.deployment_state = production || preview ? 'deployment-found' : 'awaiting-deployment';
             }
             file.cloudflare_access_configured = true;
             file.cloudflare_deployments_checked = deployments.length;
