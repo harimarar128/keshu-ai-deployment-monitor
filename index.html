@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f8fa"><title>Keshu AI — Build Log</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
 <style>
 :root{color-scheme:light;--bg:#f6f8fa;--surface:#fff;--soft:#f6f8fa;--line:#d0d7de;--text:#1f2328;--muted:#59636e;--link:#0969da;--accent:#8250df;--green:#1a7f37;--amber:#9a6700;--shadow:0 1px 2px #1f23280d}
 html[data-theme=dark]{color-scheme:dark;--bg:#0d1117;--surface:#161b22;--soft:#0d1117;--line:#30363d;--text:#e6edf3;--muted:#9198a1;--link:#4493f8;--accent:#bc8cff;--green:#3fb950;--amber:#d29922;--shadow:none}
@@ -15,25 +16,26 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 6px;color
 @media(min-width:761px){aside.collapsed{width:64px}.layout:has(aside.collapsed){grid-template-columns:64px minmax(0,1fr)}}
 </style></head>
 <body>
-<header><div class="headleft"><button class="iconbtn" id="menu" aria-label="Toggle navigation">☰</button><a class="brand" href="./">keshu<span>.ai / build log</span></a></div><div class="headright"><span class="status" id="live">● Connecting</span><button class="iconbtn" id="theme" aria-label="Toggle theme" title="Toggle light/dark theme">☾</button></div></header>
+<header><div class="headleft"><button class="iconbtn" id="menu" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button><a class="brand" href="./">keshu<span>.ai / build log</span></a></div><div class="headright"><button class="iconbtn" id="refresh" aria-label="Refresh feed" title="Refresh deployment feed"><i class="fa-solid fa-rotate"></i></button><button class="iconbtn" id="theme" aria-label="Toggle theme" title="Toggle light/dark theme"><i class="fa-regular fa-moon"></i></button></div></header>
 <div class="layout">
 <aside id="sidebar">
 <div class="navtitle">Workspace</div><nav class="nav">
-<a class="active" href="#overview" title="Overview"><span class="ico">⌂</span><span class="navlabel">Overview</span></a>
-<a href="#milestones" title="Milestones"><span class="ico">◷</span><span class="navlabel">Milestones</span></a>
-<a href="#history" title="Commit history"><span class="ico">⌘</span><span class="navlabel">Commit history</span></a>
-<a href="#links" title="Preserved links"><span class="ico">↗</span><span class="navlabel">Preserved links</span></a>
+<a class="active" href="#overview" title="Overview"><span class="ico"><i class="fa-solid fa-house"></i></span><span class="navlabel">Overview</span></a>
+<a href="#milestones" title="Milestones"><span class="ico"><i class="fa-solid fa-clock"></i></span><span class="navlabel">Milestones</span></a>
+<a href="#history" title="Commit history"><span class="ico"><i class="fa-solid fa-code-commit"></i></span><span class="navlabel">Commit history</span></a>
+<a href="#links" title="Preserved links"><span class="ico"><i class="fa-solid fa-arrow-up-right-from-square"></i></span><span class="navlabel">Preserved links</span></a>
 </nav>
 <div class="navtitle" style="margin-top:22px">Quick actions</div><nav class="nav">
-<a href="https://github.com/harimarar128/personal-ai-assistant" target="_blank" rel="noopener" title="Source repository"><span class="ico">◉</span><span class="navlabel">Source repository</span></a>
-<a href="https://github.com/harimarar128/keshu-ai-deployment-monitor/actions" target="_blank" rel="noopener" title="Workflow runs"><span class="ico">⚡</span><span class="navlabel">Workflow runs</span></a>
-<a href="https://github.com/harimarar128/keshu-ai-deployment-monitor" target="_blank" rel="noopener" title="Monitor repository"><span class="ico">⌂</span><span class="navlabel">Monitor repository</span></a>
+<a href="https://github.com/harimarar128/personal-ai-assistant" target="_blank" rel="noopener" title="Source repository"><span class="ico"><i class="fa-solid fa-code"></i></span><span class="navlabel">Source repository</span></a>
+<a href="https://github.com/harimarar128/keshu-ai-deployment-monitor/actions" target="_blank" rel="noopener" title="Workflow runs"><span class="ico"><i class="fa-solid fa-bolt"></i></span><span class="navlabel">Workflow runs</span></a>
+<a href="https://github.com/harimarar128/keshu-ai-deployment-monitor" target="_blank" rel="noopener" title="Monitor repository"><span class="ico"><i class="fa-solid fa-house"></i></span><span class="navlabel">Monitor repository</span></a>
 </nav>
-<div class="asidebottom nav"><button id="collapse" title="Collapse sidebar"><span class="ico">⇤</span><span class="navlabel">Collapse sidebar</span></button></div>
+<div class="asidebottom nav"><button id="collapse" title="Collapse sidebar"><span class="ico"><i class="fa-solid fa-angles-left"></i></span><span class="navlabel">Collapse sidebar</span></button></div>
 </aside>
 <main id="overview">
 <div class="crumb">Home / Operations / Deployment monitor</div>
 <section class="hero"><div><div class="eyebrow">A small window into what we're building</div><h1>Keshu AI — Build log</h1><p>Milestones, meaningful changes and the little steps that move an idea forward. The application and its private data stay private.</p></div><span class="live" id="feedstate">● Feed connected</span></section>
+<section class="latest" id="latest"><div class="latesttop"><div class="latesttitle"><i class="fa-solid fa-rocket"></i> &nbsp;Latest deployment</div><span class="tag pending" id="lateststatus">Awaiting deployment</span></div><div class="latestgrid"><div class="latestcell"><small>Production</small><strong id="latestprod">Not connected yet</strong></div><div class="latestcell"><small>Preview</small><strong id="latestpreview">Not connected yet</strong></div></div><div class="latestmeta" id="latestmeta">No Cloudflare deployment has been connected. The monitor is ready to receive deployment details.</div></section>
 <section class="stats"><div class="stat"><small>Tracked commits</small><strong id="count">3</strong></div><div class="stat"><small>Milestones in motion</small><strong id="active">2</strong></div><div class="stat"><small>Production deployments</small><strong id="production">—</strong></div></section>
 <section class="section" id="milestones"><div class="sectionhead"><h2>Milestones in motion</h2><span class="subtle">A living roadmap</span></div><div class="milestones">
 <article class="tile"><span class="tag active">In progress</span><h3>01 · Foundation & architecture</h3><p>Scope, privacy boundaries and the first system blueprint.</p><div class="bar"><i style="width:100%"></i></div><div class="tilefoot"><span>Planning complete</span><b>100%</b></div></article>
@@ -45,23 +47,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 6px;color
 <article class="commit"><div class="commithead"><div><span class="milestone">Keshu AI — Planning</span><h3>Document private assistant and owner control centre</h3><div class="meta">20 Dec 2026 · <span class="sha">943dd63</span></div></div><span class="tag">History</span></div><div class="deploys"><span><b>Production</b> <span class="pending">Not connected</span></span><span><b>Preview</b> <span class="pending">Not connected</span></span></div></article>
 <article class="commit"><div class="commithead"><div><span class="milestone">Keshu AI — Project start</span><h3>Create the private assistant project space</h3><div class="meta">19 Dec 2026 · <span class="sha">Initial setup</span></div></div><span class="tag">History</span></div><div class="deploys"><span><b>Production</b> <span class="pending">Not connected</span></span><span><b>Preview</b> <span class="pending">Not connected</span></span></div></article>
 </div></section>
-<section class="section" id="links"><div class="sectionhead"><h2>Preserved links</h2><span class="subtle">Useful places, one tap away</span></div><div class="links">
-<a class="linktile" href="https://github.com/harimarar128/personal-ai-assistant" target="_blank" rel="noopener"><span><strong>Private source repository</strong><small>Application code & architecture</small></span><span>↗</span></a>
-<a class="linktile" href="https://github.com/harimarar128/keshu-ai-deployment-monitor/actions" target="_blank" rel="noopener"><span><strong>Deployment workflow</strong><small>Build and publishing runs</small></span><span>↗</span></a>
-<a class="linktile" href="https://github.com/harimarar128/keshu-ai-deployment-monitor" target="_blank" rel="noopener"><span><strong>Monitor repository</strong><small>Dashboard source and feed</small></span><span>↗</span></a>
-<a class="linktile" href="#milestones"><span><strong>Project milestones</strong><small>Current roadmap snapshot</small></span><span>↗</span></a>
-</div></section>
-<footer><div class="footrow"><span>Keshu AI · landing page coming soon</span><div class="credits"><span>Created with curiosity</span><span class="round" title="GitHub">⌘</span><span>+</span><span class="round" title="ChatGPT">✳</span><span>+</span><span class="round" title="Keshu">K</span><span>+</span><strong>പിന്നെ ഞാനും !</strong></div></div><div class="copyright">© 2026 Keshu AI. Built with curiosity, conversations and code.</div></footer>
+<details class="linksection" id="links"><summary><span><i class="fa-solid fa-bookmark"></i> &nbsp;Preserved links <span class="subtle">· Useful places, one tap away</span></span></summary><div class="links">
+<a class="linktile" href="https://github.com/harimarar128/personal-ai-assistant" target="_blank" rel="noopener"><span><strong>Private source repository</strong><small>Application code & architecture</small></span><span><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+<a class="linktile" href="https://github.com/harimarar128/keshu-ai-deployment-monitor/actions" target="_blank" rel="noopener"><span><strong>Deployment workflow</strong><small>Build and publishing runs</small></span><span><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+<a class="linktile" href="https://github.com/harimarar128/keshu-ai-deployment-monitor" target="_blank" rel="noopener"><span><strong>Monitor repository</strong><small>Dashboard source and feed</small></span><span><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+<a class="linktile" href="#milestones"><span><strong>Project milestones</strong><small>Current roadmap snapshot</small></span><span><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+</div></details>
+<footer><div class="footrow"><span>Keshu AI · landing page coming soon</span><div class="credits"><span>Created with curiosity</span><span class="round" title="GitHub"><i class="fa-solid fa-code-commit"></i></span><span>+</span><span class="round" title="ChatGPT">✳</span><span>+</span><span class="round" title="Keshu">K</span><span>+</span><strong>പിന്നെ ഞാനും !</strong></div></div><div class="copyright">© 2026 Keshu AI. Built with curiosity, conversations and code.</div></footer>
 </main></div>
 <script>
 const $=id=>document.getElementById(id), sidebar=$('sidebar');
 $('menu').addEventListener('click',()=>{if(innerWidth<=760)sidebar.classList.toggle('open');else sidebar.classList.toggle('collapsed')});
 $('collapse').addEventListener('click',()=>sidebar.classList.toggle('collapsed'));
-$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀':'☾';document.querySelector('meta[name=theme-color]').content=dark?'#0d1117':'#f6f8fa'});
+$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').innerHTML=dark?'<i class="fa-regular fa-sun"></i>':'<i class="fa-regular fa-moon"></i>';document.querySelector('meta[name=theme-color]').content=dark?'#0d1117':'#f6f8fa'});
 const short=s=>s?s.slice(0,7):'—';
 function date(v){if(!v)return'—';return new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(v))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function card(x){return '<article class="commit"><div class="commithead"><div><span class="milestone">'+esc(x.milestone||'Keshu AI — Milestone TBD')+'</span><h3>'+esc(x.message||'Source update')+'</h3><div class="meta">'+esc(date(x.date))+' · <a class="sha" href="'+esc(x.commit_url||'#')+'" target="_blank" rel="noopener">'+esc(short(x.sha))+'</a></div></div><span class="tag '+(x.production?'active':'')+'">'+(x.production?'Deployed':'Recorded')+'</span></div><div class="deploys"><span><b>Production</b> '+(x.production?'<a href="'+esc(x.production.url||'#')+'">Open ↗</a>':'<span class="pending">Not connected</span>')+'</span><span><b>Preview</b> '+(x.preview?'<a href="'+esc(x.preview.url||'#')+'">Open ↗</a>':'<span class="pending">Not connected</span>')+'</span></div></article>'}
-async function load(){try{const r=await fetch('./data/deployments.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed unavailable');const d=await r.json(),items=d.commits||[];$('live').textContent='● Feed connected';$('feedstate').textContent='● Feed connected';$('production').textContent=items.filter(x=>x.production).length;$('updated').textContent=d.generated_at?'Synced '+date(d.generated_at):'Sample history · live feed pending';if(items.length){$('count').textContent=items.length;$('feed').innerHTML=items.map(card).join('')}else{$('count').textContent='3';$('feed').innerHTML=$('feed').innerHTML}}catch(e){$('live').textContent='● Sample view';$('feedstate').textContent='● Sample view';$('updated').textContent='Sample history · live feed pending'}}
-load();setInterval(load,60000);
+async function load(){const refresh=$('refresh');refresh.classList.add('refreshing');try{const r=await fetch('./data/deployments.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('feed unavailable');const d=await r.json(),items=d.commits||[];$('live').textContent='● Feed connected';$('feedstate').textContent='● Feed connected';$('production').textContent=items.filter(x=>x.production).length;$('updated').textContent=d.generated_at?'Synced '+date(d.generated_at):'Sample history · live feed pending';if(items.length){$('count').textContent=items.length;$('feed').innerHTML=items.map(card).join('');const latest=items[0];if(latest){$('lateststatus').textContent=latest.production?'Production deployed':'Deployment pending';$('lateststatus').className='tag '+(latest.production?'active':'pending');$('latestprod').innerHTML=latest.production?'<a href="'+esc(latest.production.url||'#')+'" target="_blank">Open production ↗</a>':'Not connected yet';$('latestpreview').innerHTML=latest.preview?'<a href="'+esc(latest.preview.url||'#')+'" target="_blank">Open preview ↗</a>':'Not connected yet';$('latestmeta').textContent=(latest.milestone||'Keshu AI')+' · '+(latest.message||'Latest source update')+' · '+date(latest.date)}}else{$('count').textContent='3';$('feed').innerHTML=$('feed').innerHTML}}catch(e){$('live').textContent='● Sample view';$('feedstate').textContent='● Sample view';$('updated').textContent='Sample history · live feed pending'}finally{refresh.classList.remove('refreshing')}}
+$('refresh').addEventListener('click',load);load();setInterval(load,60000);
 </script></body></html>
