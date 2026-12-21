@@ -70,7 +70,13 @@ jobs:
             const response = await fetch(endpoint, {
               headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
             });
-            const body = await response.json();
+            const responseText = await response.text();
+            let body;
+            try {
+              body = JSON.parse(responseText);
+            } catch (error) {
+              throw new Error('Cloudflare returned a non-JSON response: HTTP ' + response.status + '. Response preview: ' + responseText.slice(0, 500));
+            }
             if (!response.ok || !body.success) {
               const messages = (body.errors || []).map(e => e.message).join('; ');
               throw new Error('Cloudflare Pages API request failed: ' + response.status + ' ' + messages);
