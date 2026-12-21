@@ -37,7 +37,7 @@ jobs:
             const commits = await response.json();
             const rows = commits.map(c => ({
               sha: c.sha,
-              message: (c.commit?.message || 'Source update').split(/\\r?\\n/)[0].slice(0, 180),
+              message: (c.commit?.message || 'Source update').split(/\r?\n/)[0].slice(0, 180),
               date: c.commit?.author?.date || c.commit?.committer?.date || null,
               commit_url: c.html_url,
               milestone: 'Keshu AI — Source update',
@@ -51,7 +51,7 @@ jobs:
               source_repo: 'harimarar128/personal-ai-assistant',
               source_access_configured: true,
               commits: rows
-            }, null, 2) + '\\n');
+            }, null, 2) + '\n');
             console.log('Read ' + rows.length + ' commits from personal-ai-assistant.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
@@ -110,7 +110,7 @@ jobs:
             file.cloudflare_access_configured = true;
             file.cloudflare_deployments_checked = deployments.length;
             file.commits.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-            fs.writeFileSync('data/deployments.json', JSON.stringify(file, null, 2) + '\\n');
+            fs.writeFileSync('data/deployments.json', JSON.stringify(file, null, 2) + '\n');
             console.log('Checked ' + deployments.length + ' Cloudflare Pages deployments and matched them to source commits.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
