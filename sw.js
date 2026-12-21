@@ -1,4 +1,4 @@
-const CACHE = "keshu-monitor-shell-v1";
+const CACHE = "keshu-monitor-shell-v2";
 const SHELL = ["./", "./manifest.webmanifest", "./icons/keshu-monitor.svg"];
 
 self.addEventListener("install", event => {
@@ -20,9 +20,17 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  const isPage = event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+  if (isPage) {
+    event.respondWith(fetch(event.request).then(response => {
+      if (response.ok) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
+      return response;
+    }).catch(() => caches.match(event.request)));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-      if (response.ok && (url.pathname.endsWith("/") || url.pathname.endsWith(".svg") || url.pathname.endsWith(".webmanifest"))) {
+      if (response.ok && (url.pathname.endsWith(".svg") || url.pathname.endsWith(".webmanifest"))) {
         const copy = response.clone();
         caches.open(CACHE).then(cache => cache.put(event.request, copy));
       }
