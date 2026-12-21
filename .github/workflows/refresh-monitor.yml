@@ -21,40 +21,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh source and deployment metadata
+      - name: Refresh private GitHub commit metadata (optional until token is added)
         env:
           SOURCE_REPO_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_PAGES_PROJECT_NAME: ${{ secrets.CF_PAGES_PROJECT_NAME }}
         run: |
           node <<'NODE'
           const fs = require('fs');
-          async function get(url, token) {
-            const r = await fetch(url, {headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-            if (!r.ok) throw new Error('Request failed '+r.status+': '+(await r.text()).slice(0,400));
-            return r.json();
-          }
           (async()=>{
-            const {SOURCE_REPO_TOKEN:gh,CLOUDFLARE_API_TOKEN:cf,CLOUDFLARE_ACCOUNT_ID:account,CF_PAGES_PROJECT_NAME:project}=process.env;
-            if(!gh||!cf||!account||!project){console.log('Secrets not configured; leaving starter feed unchanged.');return;}
-            const commits=await get('https://api.github.com/repos/harimarar128/personal-ai-assistant/commits?per_page=100',gh);
-            const url='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/'+encodeURIComponent(project)+'/deployments?per_page=100';
-            const res=await fetch(url,{headers:{Authorization:'Bearer '+cf}});
-            if(!res.ok)throw new Error('Cloudflare API failed '+res.status+': '+(await res.text()).slice(0,400));
-            const payload=await res.json(); if(!payload.success)throw new Error('Cloudflare API success=false');
-            const matched=new Map();
-            for(const d of payload.result||[]){
-              const sha=d.deployment_trigger?.metadata?.commit_hash||d.deployment_trigger?.metadata?.commitHash;
-              if(!sha)continue;
-              const env=(d.environment||'').toLowerCase();
-              const item={sha,url:d.url?(d.url.startsWith('http')?d.url:'https://'+d.url):null,branch:d.deployment_trigger?.metadata?.branch||'unknown',status:d.latest_stage?.status||d.status||'unknown',created_at:d.created_on||null};
-              const row=matched.get(sha)||{}; if(env==='production')row.production=item;else row.preview=item;matched.set(sha,row);
-            }
-            const rows=commits.map(c=>{const d=matched.get(c.sha)||{};return {sha:c.sha,message:(c.commit?.message||'Source update').split('\\n')[0].slice(0,180),date:c.commit?.author?.date||c.commit?.committer?.date||null,commit_url:c.html_url,milestone:'Milestone TBD',production:d.production||null,preview:d.preview||null};});
+            const token=process.env.SOURCE_REPO_TOKEN;
+            if(!token){console.log('SOURCE_REPO_TOKEN is not configured yet; publishing the dashboard with its starter feed.');return;}
+            const r=await fetch('https://api.github.com/repos/harimarar128/personal-ai-assistant/commits?per_page=100',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+            if(!r.ok)throw new Error('Private source repository request failed: '+r.status+' '+(await r.text()).slice(0,300));
+            const commits=await r.json();
+            const rows=commits.map(c=>({sha:c.sha,message:(c.commit?.message||'Source update').split('\\n')[0].slice(0,180),date:c.commit?.author?.date||c.commit?.committer?.date||null,commit_url:c.html_url,milestone:'Milestone TBD',production:null,preview:null}));
             fs.mkdirSync('data',{recursive:true});
             fs.writeFileSync('data/deployments.json',JSON.stringify({generated_at:new Date().toISOString(),source_repo:'harimarar128/personal-ai-assistant',commits:rows},null,2)+'\\n');
-            console.log('Published metadata for '+rows.length+' commits.');
+            console.log('Updated public feed with '+rows.length+' sanitized commit records. Cloudflare deployment data will be connected later.');
           })().catch(e=>{console.error(e);process.exit(1)});
           NODE
       - uses: actions/configure-pages@v5
