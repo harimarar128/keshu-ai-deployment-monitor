@@ -1,19 +1,6 @@
 {
-  "generated_at": "2026-12-21T16:47:04Z",
+  "generated_at": "2026-12-21T16:59:15.358Z",
   "source_repo": "harimarar128/personal-ai-assistant",
-  "commits": [
-    {
-      "milestone": "Keshu AI — Phase 1 foundation",
-      "message": "ci: remove npm cache until lockfile is added",
-      "date": "2026-12-21T16:47:04Z",
-      "sha": "49dcc8fc6f4de1c79d384ceb9f9a1f4d50e0a083",
-      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/49dcc8fc6f4de1c79d384ceb9f9a1f4d50e0a083",
-      "production": {
-        "url": "https://personal-ai-assistant-6jr.pages.dev/"
-      },
-      "preview": null,
-      "verification": "manual-record",
-      "deployment_status": "recorded"
-    }
-  ]
+  "source_access_configured": false,
+  "commits": []
 }
