@@ -11,7 +11,9 @@
       "production": {
         "url": "https://personal-ai-assistant-6jr.pages.dev/"
       },
-      "preview": null
+      "preview": null,
+      "verification": "manual-record",
+      "deployment_status": "recorded"
     }
   ]
 }
