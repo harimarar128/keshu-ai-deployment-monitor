@@ -1,6 +1,57 @@
 {
-  "generated_at": "2026-12-21T16:59:15.358Z",
+  "generated_at": "2026-12-21T17:12:42.899Z",
   "source_repo": "harimarar128/personal-ai-assistant",
-  "source_access_configured": false,
-  "commits": []
+  "source_access_configured": true,
+  "commits": [
+    {
+      "sha": "89fd6cce50dec9a4b1bf3b2517ff87ffaadb73d2",
+      "message": "Update README.md",
+      "date": "2026-12-21T16:18:42Z",
+      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/89fd6cce50dec9a4b1bf3b2517ff87ffaadb73d2",
+      "milestone": "Keshu AI — Source update",
+      "production": null,
+      "preview": null,
+      "verification": "source-commit"
+    },
+    {
+      "sha": "3b48fc79070c2eef32b9c39b7786fea78cfc7549",
+      "message": "docs: complete planning milestone and define deployment monitor",
+      "date": "2026-12-21T14:52:31Z",
+      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/3b48fc79070c2eef32b9c39b7786fea78cfc7549",
+      "milestone": "Keshu AI — Source update",
+      "production": null,
+      "preview": null,
+      "verification": "source-commit"
+    },
+    {
+      "sha": "943dd6333792313257e61e58e620c031aca63782",
+      "message": "docs: align README with web-first product roadmap",
+      "date": "2026-12-21T14:36:26Z",
+      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/943dd6333792313257e61e58e620c031aca63782",
+      "milestone": "Keshu AI — Source update",
+      "production": null,
+      "preview": null,
+      "verification": "source-commit"
+    },
+    {
+      "sha": "fbc12b10829cd348ca7069ecc77cb780cf1756df",
+      "message": "docs: expand project README and initial architecture",
+      "date": "2026-12-21T14:28:38Z",
+      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/fbc12b10829cd348ca7069ecc77cb780cf1756df",
+      "milestone": "Keshu AI — Source update",
+      "production": null,
+      "preview": null,
+      "verification": "source-commit"
+    },
+    {
+      "sha": "38f1cadeb86ce3bd0708ea9734a37eb2f8f3fb36",
+      "message": "Initial commit",
+      "date": "2026-12-21T14:27:14Z",
+      "commit_url": "https://github.com/harimarar128/personal-ai-assistant/commit/38f1cadeb86ce3bd0708ea9734a37eb2f8f3fb36",
+      "milestone": "Keshu AI — Source update",
+      "production": null,
+      "preview": null,
+      "verification": "source-commit"
+    }
+  ]
 }
