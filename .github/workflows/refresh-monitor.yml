@@ -82,6 +82,17 @@ jobs:
               throw new Error('Cloudflare Pages API request failed: ' + response.status + ' ' + messages);
             }
             const deployments = body.result || [];
+            console.log('Cloudflare deployment inspection:');
+            for (const d of deployments) {
+              const hash = d.deployment_trigger?.metadata?.commit_hash || d.source?.config?.commit_hash || d.commit_hash || null;
+              console.log(JSON.stringify({
+                id: d.id || null,
+                environment: d.environment || null,
+                status: d.latest_stage?.status || d.status || null,
+                url: d.url || null,
+                commit_hash: hash
+              }));
+            }
             const file = JSON.parse(fs.readFileSync('data/deployments.json', 'utf8'));
             const byCommit = new Map();
             for (const d of deployments) {
